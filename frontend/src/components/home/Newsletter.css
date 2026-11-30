@@ -1,0 +1,437 @@
+/* ==========================================================
+   MS WATCHES: Newsletter
+   Premium Luxury Layout
+   ========================================================== */
+
+.ms-news {
+  --accent: var(--ms-accent, #c62835);
+  --accent-soft: #ff6875;
+  --gold: #c9a96e;
+  --line: rgba(255, 255, 255, 0.12);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(80px, 9vw, 130px) 0;
+  background: #0b0b0c;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-family: var(--ms-font-body, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ms-news-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 45% 70% at 100% 50%,
+      rgba(198, 40, 53, 0.1),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 35% 50% at 0% 100%,
+      rgba(201, 169, 110, 0.05),
+      transparent 70%
+    );
+}
+
+.ms-news-inner {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 6%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: clamp(50px, 8vw, 130px);
+}
+
+/* Reveal */
+.ms-news-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+  transition-delay: calc(0.1s + var(--i, 0) * 0.1s);
+}
+
+.ms-news.is-visible .ms-news-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================
+   COPY
+   ========================================================== */
+
+.ms-news-copy {
+  max-width: 560px;
+}
+
+.ms-news-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.ms-news-line {
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.ms-news-copy h2 {
+  margin: 0 0 26px;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.ms-news-copy h2 em {
+  padding-right: 0.08em;
+  font-style: italic;
+  background: linear-gradient(100deg, #c62835 10%, #ff7783 50%, #c62835 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ms-news-text {
+  max-width: 440px;
+  margin: 0;
+  color: #a2a2a8;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.ms-news-perk {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 10px 18px 10px 14px;
+  border: 1px solid rgba(201, 169, 110, 0.35);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.ms-news-perk span {
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+/* ==========================================================
+   PANEL / FORM
+   ========================================================== */
+
+.ms-news-panel {
+  position: relative;
+  padding: clamp(32px, 4vw, 54px);
+  border: 1px solid var(--line);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.01)
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+}
+
+.ms-news-panel::before,
+.ms-news-panel::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  border: 0 solid var(--gold);
+}
+
+.ms-news-panel::before {
+  top: -1px;
+  left: -1px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.ms-news-panel::after {
+  right: -1px;
+  bottom: -1px;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+}
+
+.ms-news-label {
+  display: block;
+  margin-bottom: 16px;
+  color: #8f8f95;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.6px;
+}
+
+.ms-news-field {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  transition: border-color 0.4s ease;
+}
+
+.ms-news-field:focus-within {
+  border-color: var(--accent);
+}
+
+.ms-news-field.has-error {
+  border-color: #ff4d5c;
+}
+
+.ms-news-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 18px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+}
+
+.ms-news-field input::placeholder {
+  color: #5f5f66;
+}
+
+.ms-news-field input:disabled {
+  opacity: 0.6;
+}
+
+/* Browser autofill ko dark theme mein theek rakhta hai */
+.ms-news-field input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  box-shadow: 0 0 0 100px #121214 inset;
+  caret-color: #fff;
+}
+
+.ms-news-submit {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 4px 0 24px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color 0.3s ease,
+    gap 0.4s var(--ease);
+}
+
+.ms-news-submit svg {
+  transition: transform 0.4s var(--ease);
+}
+
+.ms-news-submit:hover:not(:disabled) {
+  gap: 20px;
+  color: var(--accent-soft);
+}
+
+.ms-news-submit:hover:not(:disabled) svg {
+  transform: translateX(3px);
+}
+
+.ms-news-submit:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.ms-news-submit:focus-visible {
+  outline: 2px solid #ff4d5c;
+  outline-offset: 4px;
+}
+
+.ms-news-msg {
+  min-height: 20px;
+  margin: 14px 0 0;
+  color: #ff6875;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ms-news-note {
+  margin: 14px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #6c6c72;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* ==========================================================
+   SUCCESS
+   ========================================================== */
+
+.ms-news-success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  animation: ms-news-pop 0.8s var(--ease);
+}
+
+.ms-news-check {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  margin-bottom: 8px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+}
+
+.ms-news-success h3 {
+  margin: 0;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.ms-news-success p {
+  margin: 0;
+  color: #a2a2a8;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.ms-news-reset {
+  margin-top: 10px;
+  padding: 0 0 6px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.ms-news-reset:hover {
+  color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.ms-news-reset:focus-visible {
+  outline: 2px solid #ff4d5c;
+  outline-offset: 4px;
+}
+
+@keyframes ms-news-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   TABLET / MOBILE
+   ========================================================== */
+
+@media (max-width: 900px) {
+  .ms-news-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .ms-news-copy {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .ms-news {
+    padding: 75px 0 85px;
+  }
+
+  .ms-news-copy h2 {
+    font-size: clamp(40px, 11.5vw, 54px);
+    letter-spacing: -1px;
+  }
+
+  .ms-news-text {
+    font-size: 14px;
+  }
+
+  .ms-news-panel {
+    padding: 30px 22px 26px;
+  }
+
+  .ms-news-submit {
+    padding-left: 14px;
+    gap: 10px;
+  }
+
+  .ms-news-submit span {
+    font-size: 10.5px;
+    letter-spacing: 1.6px;
+  }
+}
+
+/* ==========================================================
+   REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-news-reveal,
+  .ms-news-field,
+  .ms-news-submit,
+  .ms-news-submit svg {
+    transition: none !important;
+  }
+
+  .ms-news-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .ms-news-success {
+    animation: none;
+  }
+}

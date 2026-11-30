@@ -1,0 +1,1858 @@
+/* ==========================================================
+   MS WATCHES: Shop Page
+   Premium Luxury Layout
+   ========================================================== */
+
+.ms-shop {
+  --accent: var(--ms-accent, #c62835);
+  --accent-soft: #ff6875;
+  --gold: #c9a96e;
+  --line: rgba(255, 255, 255, 0.1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse 50% 40% at 85% 0%,
+      rgba(198, 40, 53, 0.08),
+      transparent 70%
+    ),
+    #070707;
+  color: #fff;
+  font-family: var(--ms-font-body, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ms-shop a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ms-shop button,
+.ms-shop input,
+.ms-shop select {
+  font-family: inherit;
+}
+
+.ms-shop a:focus-visible,
+.ms-shop button:focus-visible,
+.ms-shop input:focus-visible,
+.ms-shop select:focus-visible {
+  outline: 2px solid #ff4d5c;
+  outline-offset: 3px;
+}
+
+.ms-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================
+   HERO
+   ========================================================== */
+
+.ms-shop-hero {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: clamp(110px, 12vw, 170px) 6% clamp(40px, 5vw, 70px);
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.ms-shop.is-visible .ms-shop-hero {
+  opacity: 1;
+  transform: none;
+}
+
+.ms-shop-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+  color: #77777c;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+}
+
+.ms-shop-crumbs a {
+  transition: color 0.3s ease;
+}
+
+.ms-shop-crumbs a:hover {
+  color: var(--gold);
+}
+
+.ms-shop-crumbs [aria-current] {
+  color: var(--gold);
+}
+
+.ms-shop-hero h1 {
+  margin: 0 0 18px;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(50px, 7vw, 100px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -2px;
+}
+
+.ms-shop-hero h1 em {
+  padding-right: 0.08em;
+  font-style: italic;
+  background: linear-gradient(100deg, #c62835 10%, #ff7783 50%, #c62835 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ms-shop-hero p {
+  max-width: 460px;
+  margin: 0;
+  color: #99999f;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ==========================================================
+   TOOLBAR
+   ========================================================== */
+
+.ms-shop-inner {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 6% clamp(80px, 9vw, 130px);
+}
+
+.ms-shop-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.ms-shop-search {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  color: #77777c;
+}
+
+.ms-shop-search svg {
+  position: absolute;
+  left: 2px;
+  pointer-events: none;
+}
+
+.ms-shop-search input {
+  width: 100%;
+  padding: 12px 0 12px 34px;
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.ms-shop-search input::placeholder {
+  color: #5f5f66;
+}
+
+.ms-shop-search input:focus {
+  border-bottom-color: var(--accent);
+}
+
+.ms-shop-search:focus-within {
+  color: var(--accent-soft);
+}
+
+.ms-shop-sort {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #77777c;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+}
+
+.ms-shop-sort select {
+  padding: 11px 36px 11px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0;
+  background:
+    #0d0d0e
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1.5l5 5 5-5' stroke='%23c9a96e' stroke-width='1.4'/></svg>")
+    no-repeat right 14px center;
+  color: #fff;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.ms-shop-sort select:hover {
+  border-color: var(--gold);
+}
+
+.ms-shop-filter-btn {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.ms-shop-filter-btn b {
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--accent);
+  font-size: 10px;
+}
+
+/* ==========================================================
+   LAYOUT
+   ========================================================== */
+
+.ms-shop-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: clamp(36px, 5vw, 80px);
+  padding-top: 44px;
+}
+
+/* Sidebar */
+.ms-shop-sidebar {
+  position: sticky;
+  top: 100px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.ms-shop-group h3 {
+  margin: 0 0 20px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.ms-shop-cats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ms-shop-cats button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 11px 0 11px 0;
+  border: none;
+  background: transparent;
+  color: #99999f;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    padding 0.4s var(--ease);
+}
+
+.ms-shop-cats button em {
+  color: #55555b;
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 1px;
+}
+
+.ms-shop-cats button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.4s var(--ease);
+}
+
+.ms-shop-cats button:hover {
+  color: #fff;
+}
+
+.ms-shop-cats button.is-active {
+  padding-left: 22px;
+  color: #fff;
+}
+
+.ms-shop-cats button.is-active::before {
+  width: 12px;
+}
+
+/* Price */
+.ms-shop-price {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ms-shop-price label {
+  flex: 1;
+  min-width: 0;
+}
+
+.ms-shop-price i {
+  display: block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 1px;
+  background: #55555b;
+}
+
+.ms-shop-price input {
+  width: 100%;
+  padding: 12px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  transition: border-color 0.3s ease;
+  -moz-appearance: textfield;
+}
+
+.ms-shop-price input::-webkit-outer-spin-button,
+.ms-shop-price input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.ms-shop-price input::placeholder {
+  color: #5f5f66;
+}
+
+.ms-shop-price input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* Checkbox */
+.ms-shop-check {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #b5b5ba;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ms-shop-check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ms-shop-box {
+  position: relative;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.ms-shop-box::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  opacity: 0;
+  transform: rotate(45deg) scale(0.6);
+  transition:
+    opacity 0.25s ease,
+    transform 0.3s var(--ease);
+}
+
+.ms-shop-check input:checked + .ms-shop-box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.ms-shop-check input:checked + .ms-shop-box::after {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+.ms-shop-check input:focus-visible + .ms-shop-box {
+  outline: 2px solid #ff4d5c;
+  outline-offset: 3px;
+}
+
+/* Clear */
+.ms-shop-clear {
+  align-self: flex-start;
+  padding: 0 0 6px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.ms-shop-clear:hover {
+  color: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* ==========================================================
+   GRID
+   ========================================================== */
+
+.ms-shop-count {
+  margin: 0 0 26px;
+  color: #77777c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+.ms-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(36px, 4vw, 54px) clamp(20px, 2.4vw, 34px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ms-shop-card {
+  position: relative;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+  transition-delay: calc(0.15s + var(--i, 0) * 0.07s);
+}
+
+.ms-shop.is-visible .ms-shop-card {
+  opacity: 1;
+  transform: none;
+}
+
+/* Media */
+.ms-shop-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 40%, #1c1c1f, #111113 70%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.ms-shop-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.9);
+  transition:
+    transform 1.2s var(--ease),
+    filter 0.6s ease;
+}
+
+.ms-shop-ph {
+  position: absolute;
+  inset: 0;
+  width: 46%;
+  height: 100%;
+  margin: 0 auto;
+  color: rgba(201, 169, 110, 0.5);
+}
+
+.ms-shop-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.45));
+  transition: opacity 0.5s ease;
+}
+
+.ms-shop-card:hover .ms-shop-media img {
+  transform: scale(1.06);
+  filter: brightness(1);
+}
+
+.ms-shop-card.is-out .ms-shop-media img,
+.ms-shop-card.is-out .ms-shop-ph {
+  opacity: 0.55;
+}
+
+/* Badges */
+.ms-shop-badges {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.ms-shop-badges b {
+  padding: 6px 11px;
+  background: #fff;
+  color: #070707;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.ms-shop-badges b.is-sale {
+  background: var(--accent);
+  color: #fff;
+}
+
+.ms-shop-badges b.is-out {
+  background: rgba(7, 7, 7, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #d4d4d8;
+}
+
+/* Add to cart: image ke bottom par overlay, hover par dikhta hai */
+.ms-shop-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.ms-shop-media {
+  order: 1;
+}
+
+.ms-shop-add {
+  position: relative;
+  z-index: 3;
+  order: 2;
+  height: 52px;
+  margin-top: -52px;
+  border: none;
+  background: rgba(7, 7, 7, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.4s ease,
+    background 0.3s ease;
+}
+
+.ms-shop-info {
+  order: 3;
+}
+
+.ms-shop-card:hover .ms-shop-add,
+.ms-shop-card:focus-within .ms-shop-add {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ms-shop-add:hover:not(:disabled) {
+  background: var(--accent);
+}
+
+.ms-shop-add.is-added {
+  background: var(--accent);
+}
+
+.ms-shop-add:disabled {
+  cursor: not-allowed;
+  color: #77777c;
+}
+
+/* Touch devices: button hamesha visible (hover nahi hota) */
+@media (hover: none) {
+  .ms-shop-add {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Info */
+.ms-shop-info {
+  padding-top: 20px;
+}
+
+.ms-shop-cat {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+.ms-shop-info h2 {
+  margin: 0 0 10px;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(21px, 1.8vw, 25px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.ms-shop-info h2 a {
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0 1px;
+  transition: background-size 0.5s var(--ease);
+}
+
+.ms-shop-card:hover .ms-shop-info h2 a {
+  background-size: 100% 1px;
+}
+
+.ms-shop-priceline {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+}
+
+.ms-shop-priceline strong {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.ms-shop-priceline s {
+  color: #66666c;
+  font-size: 13px;
+}
+
+/* Empty state */
+.ms-shop-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 70px 20px;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.ms-shop-empty .ms-shop-ph {
+  position: static;
+  width: 90px;
+  height: 90px;
+  margin-bottom: 20px;
+}
+
+.ms-shop-empty h2 {
+  margin: 0 0 10px;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.ms-shop-empty p {
+  margin: 0 0 28px;
+  color: #8f8f95;
+  font-size: 14px;
+}
+
+.ms-shop-empty .ms-shop-clear {
+  align-self: center;
+}
+
+/* ==========================================================
+   DRAWER (mobile filters)
+   ========================================================== */
+
+.ms-shop-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s 0.5s;
+}
+
+.ms-shop-drawer.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.ms-shop-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.ms-shop-drawer.is-open .ms-shop-backdrop {
+  opacity: 1;
+}
+
+.ms-shop-sheet {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, 90vw);
+  background: #0c0c0d;
+  border-left: 1px solid var(--line);
+  transform: translateX(100%);
+  transition: transform 0.55s var(--ease);
+}
+
+.ms-shop-drawer.is-open .ms-shop-sheet {
+  transform: translateX(0);
+}
+
+.ms-shop-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ms-shop-sheet-head h2 {
+  margin: 0;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.ms-shop-sheet-head button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.ms-shop-sheet-head button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.ms-shop-sheet-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  padding: 28px 26px;
+  overflow-y: auto;
+}
+
+.ms-shop-sheet-foot {
+  padding: 18px 26px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.ms-shop-sheet-foot button {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.ms-shop-sheet-foot button:hover {
+  background: #a81f2b;
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 1100px) {
+  .ms-shop-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .ms-shop-layout {
+    grid-template-columns: 1fr;
+    padding-top: 32px;
+  }
+
+  .ms-shop-sidebar {
+    display: none;
+  }
+
+  .ms-shop-filter-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .ms-shop-toolbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ms-shop-search {
+    flex-basis: 100%;
+  }
+
+  .ms-shop-filter-btn {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .ms-shop-sort {
+    flex: 1;
+  }
+
+  .ms-shop-sort span {
+    display: none;
+  }
+
+  .ms-shop-sort select {
+    width: 100%;
+  }
+
+  .ms-shop-grid {
+    gap: 34px 14px;
+  }
+
+  .ms-shop-info h2 {
+    font-size: 19px;
+  }
+
+  .ms-shop-priceline {
+    flex-wrap: wrap;
+    gap: 2px 10px;
+  }
+
+  .ms-shop-add {
+    height: 46px;
+    margin-top: -46px;
+    font-size: 9.5px;
+    letter-spacing: 1.6px;
+  }
+
+  .ms-shop-badges {
+    top: 10px;
+    left: 10px;
+  }
+}
+
+/* ==========================================================
+   REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-shop-hero,
+  .ms-shop-card,
+  .ms-shop-media img,
+  .ms-shop-sheet,
+  .ms-shop-backdrop,
+  .ms-shop-cats button,
+  .ms-shop-info h2 a {
+    transition: none !important;
+  }
+
+  .ms-shop-hero,
+  .ms-shop-card {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+
+/* shop premium css  */
+/* ==========================================================
+   MS WATCHES: Shop Page (final, single file)
+   Is file ko shop.css ki jagah rakhein.
+   shop-premium.css ki ab zaroorat nahi: uski import hata dein.
+   ========================================================== */
+
+.ms-shop {
+  --accent: var(--ms-accent, #c62835);
+  --accent-soft: #ff6875;
+  --gold: #c9a96e;
+  --gold-soft: rgba(201, 169, 110, 0.35);
+  --line: rgba(255, 255, 255, 0.1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-h: var(--ms-nav-h, 0px); /* fixed navbar ho to iski height yahan set karein */
+
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 55% 45% at 88% 0%, rgba(198, 40, 53, 0.1), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 0% 30%, rgba(201, 169, 110, 0.05), transparent 70%),
+    #070707;
+  color: #fff;
+  font-family: var(--ms-font-body, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Film grain */
+.ms-shop::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* NOTE: pehle yahan `.ms-shop > *` tha jo mobile drawer ka position:fixed tod raha tha */
+.ms-shop-hero,
+.ms-shop-inner { position: relative; z-index: 1; }
+
+.ms-shop ::selection { background: var(--accent); color: #fff; }
+.ms-shop a { color: inherit; text-decoration: none; }
+.ms-shop button, .ms-shop input, .ms-shop select { font-family: inherit; }
+
+.ms-shop a:focus-visible,
+.ms-shop button:focus-visible,
+.ms-shop select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.ms-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================
+   HERO
+   ========================================================== */
+
+.ms-shop-hero {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: clamp(64px, 6vw, 90px) 6% clamp(22px, 2.6vw, 36px);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+.ms-shop.is-visible .ms-shop-hero { opacity: 1; transform: none; }
+
+.ms-shop-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  color: #77777c;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+}
+
+.ms-shop-crumbs a { transition: color 0.3s ease; }
+.ms-shop-crumbs a:hover, .ms-shop-crumbs [aria-current] { color: var(--gold); }
+
+.ms-shop-hero h1 {
+  margin: 0 0 14px;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(48px, 6.4vw, 92px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.ms-shop-hero h1 em {
+  padding-right: 0.08em;
+  font-style: italic;
+  background: linear-gradient(100deg, #c62835 10%, #ff7783 50%, #c62835 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ms-shop-hero p {
+  max-width: 460px;
+  margin: 0;
+  padding-left: 22px;
+  border-left: 1px solid var(--gold-soft);
+  color: #99999f;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.ms-shop-hero::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 1px;
+  margin-top: 26px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* ==========================================================
+   TOOLBAR + SEARCH
+   ========================================================== */
+
+.ms-shop-inner {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 6% clamp(56px, 6vw, 90px);
+}
+
+.ms-shop-toolbar {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  background: rgba(7, 7, 7, 0.82);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.ms-shop-toolbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--gold-soft) 20%, var(--gold-soft) 80%, transparent);
+}
+
+.ms-shop-search {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 12px 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--gold);
+  transition: border-color 0.4s ease, box-shadow 0.5s ease;
+}
+
+.ms-shop-search:focus-within {
+  border-color: rgba(201, 169, 110, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 5px rgba(201, 169, 110, 0.06),
+    0 20px 50px -24px rgba(201, 169, 110, 0.5);
+}
+
+/* Border ke saath ghoomti gold light */
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+.ms-shop-search::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: conic-gradient(from var(--a, 0deg), transparent 0 70%, var(--gold) 85%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 0.4s ease;
+}
+
+.ms-shop-search:focus-within::before { opacity: 1; animation: ms-spin 3.2s linear infinite; }
+@keyframes ms-spin { to { --a: 360deg; } }
+
+.ms-shop-search svg { flex-shrink: 0; margin-right: 12px; pointer-events: none; }
+
+/* Input: koi outline, border ya underline nahi */
+.ms-shop .ms-shop-search input,
+.ms-shop .ms-shop-search input:focus,
+.ms-shop .ms-shop-search input:focus-visible {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 15px 0;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  color: #fff;
+  font-size: 15.5px;
+  letter-spacing: 0.2px;
+}
+
+.ms-shop-search input::placeholder { color: #5f5f66; }
+.ms-shop-search input::-webkit-search-cancel-button { display: none; }
+
+.ms-shop-kbd {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: #77777c;
+  font: 600 12px/1 inherit;
+}
+
+.ms-shop-search-x {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.4s var(--ease);
+}
+
+.ms-shop-search-x:hover { background: var(--accent); transform: rotate(90deg); }
+
+/* Suggestions dropdown */
+.ms-shop-suggest {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  overflow: hidden;
+  border: 1px solid var(--gold-soft);
+  border-radius: 16px;
+  background: rgba(12, 12, 13, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.9);
+  animation: ms-drop 0.45s var(--ease);
+}
+
+@keyframes ms-drop { from { opacity: 0; transform: translateY(-10px) scale(0.985); } }
+
+.ms-shop-sg {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  border-left: 2px solid transparent;
+  animation: ms-sg-in 0.5s var(--ease) backwards;
+  animation-delay: var(--d, 0s);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+@keyframes ms-sg-in { from { opacity: 0; transform: translateX(-12px); } }
+
+.ms-shop-sg.is-active { background: rgba(201, 169, 110, 0.09); border-left-color: var(--gold); }
+
+.ms-shop-sg-img {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #151517;
+}
+
+.ms-shop-sg-img img { width: 100%; height: 100%; object-fit: cover; }
+.ms-shop-sg-img .ms-shop-ph { width: 70%; }
+.ms-shop-sg-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+
+.ms-shop-sg-txt b {
+  overflow: hidden;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 18px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ms-shop-sg-txt mark { background: none; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.ms-shop-sg-txt small { color: #77777c; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; }
+.ms-shop-sg-price { color: #d9d9dd; font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.ms-shop-suggest-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 18px;
+  border-top: 1px solid var(--line);
+  color: #66666c;
+  font-size: 11px;
+}
+
+.ms-shop-suggest-none { margin: 0; padding: 26px 20px; color: #8f8f95; font-size: 14px; text-align: center; }
+
+/* Sort + filter button (search ke saath match) */
+.ms-shop-sort {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #77777c;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+}
+
+.ms-shop-sort select {
+  height: 56px;
+  padding: 0 44px 0 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background:
+    rgba(255, 255, 255, 0.03)
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1.5l5 5 5-5' stroke='%23c9a96e' stroke-width='1.4'/></svg>")
+    no-repeat right 20px center;
+  color: #fff;
+  font-size: 12.5px;
+  letter-spacing: 0.5px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.ms-shop-sort select option { background: #0d0d0e; color: #fff; }
+.ms-shop-sort select:hover, .ms-shop-sort select:focus-visible { border-color: rgba(201, 169, 110, 0.55); }
+
+.ms-shop-filter-btn {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.ms-shop-filter-btn b {
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--accent);
+  font-size: 10px;
+}
+
+/* ==========================================================
+   LAYOUT + SIDEBAR
+   ========================================================== */
+
+.ms-shop-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  padding-top: 32px;
+}
+
+.ms-shop-sidebar {
+  position: sticky;
+  top: calc(var(--nav-h) + 96px);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.ms-shop-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 14px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.ms-shop-group h3::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+.ms-shop-cats { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+
+.ms-shop-cats button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px 0;
+  border: none;
+  background: transparent;
+  color: #99999f;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.3s ease, padding 0.4s var(--ease);
+}
+
+.ms-shop-cats button em { color: #55555b; font-size: 11px; font-style: normal; letter-spacing: 1px; font-variant-numeric: tabular-nums; }
+
+.ms-shop-cats button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.4s var(--ease);
+}
+
+.ms-shop-cats button:hover { color: #fff; }
+.ms-shop-cats button.is-active { padding-left: 22px; color: #fff; }
+.ms-shop-cats button.is-active::before { width: 12px; }
+
+.ms-shop-price { display: flex; align-items: center; gap: 12px; }
+.ms-shop-price label { flex: 1; min-width: 0; }
+.ms-shop-price i { display: block; flex-shrink: 0; width: 12px; height: 1px; background: #55555b; }
+
+.ms-shop-price input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+  transition: border-color 0.3s ease;
+  -moz-appearance: textfield;
+}
+
+.ms-shop-price input::-webkit-outer-spin-button,
+.ms-shop-price input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.ms-shop-price input::placeholder { color: #5f5f66; }
+.ms-shop-price input:focus { border-color: var(--gold); outline: none; }
+
+.ms-shop-check { display: flex; align-items: center; gap: 14px; color: #b5b5ba; font-size: 14px; cursor: pointer; }
+.ms-shop-check input { position: absolute; opacity: 0; pointer-events: none; }
+
+.ms-shop-box {
+  position: relative;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.ms-shop-box::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  opacity: 0;
+  transform: rotate(45deg) scale(0.6);
+  transition: opacity 0.25s ease, transform 0.3s var(--ease);
+}
+
+.ms-shop-check input:checked + .ms-shop-box { background: var(--accent); border-color: var(--accent); }
+.ms-shop-check input:checked + .ms-shop-box::after { opacity: 1; transform: rotate(45deg) scale(1); }
+.ms-shop-check input:focus-visible + .ms-shop-box { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.ms-shop-clear {
+  align-self: flex-start;
+  padding: 0 0 6px;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.ms-shop-clear:hover { color: var(--accent-soft); border-color: var(--accent); }
+
+/* ==========================================================
+   GRID + CARDS
+   ========================================================== */
+
+.ms-shop-count {
+  margin: 0 0 18px;
+  color: #8a8a90;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+.ms-shop-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
+
+.ms-shop-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px solid var(--gold-soft);
+  border-radius: 999px;
+  background: rgba(201, 169, 110, 0.08);
+  color: #e8dcc3;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.ms-shop-chip:hover { background: rgba(198, 40, 53, 0.18); border-color: var(--accent); }
+.ms-shop-chip svg { opacity: 0.7; }
+
+.ms-shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px clamp(18px, 2.2vw, 30px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ms-shop-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+  transition-delay: calc(0.15s + var(--i, 0) * 0.07s);
+}
+
+.ms-shop.is-visible .ms-shop-card { opacity: 1; transform: none; }
+
+.ms-shop-media {
+  position: relative;
+  order: 1;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 4px;
+  background: radial-gradient(circle at 50% 40%, #1c1c1f, #111113 70%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 24px 50px -28px rgba(0, 0, 0, 0.9);
+  transition: box-shadow 0.6s ease;
+}
+
+.ms-shop-card:hover .ms-shop-media {
+  box-shadow: 0 0 0 1px var(--gold-soft), 0 34px 60px -26px rgba(0, 0, 0, 0.95);
+}
+
+.ms-shop-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.9);
+  transition: transform 1.2s var(--ease), filter 0.6s ease;
+}
+
+.ms-shop-card:hover .ms-shop-media img { transform: scale(1.06); filter: brightness(1); }
+
+.ms-shop-ph { position: absolute; inset: 0; width: 46%; height: 100%; margin: 0 auto; color: rgba(201, 169, 110, 0.5); }
+
+/* Cursor spotlight + bottom shade */
+.ms-shop-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.16), transparent 60%),
+    linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.45));
+}
+
+/* Hover par gold frame */
+.ms-shop-media::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  z-index: 1;
+  pointer-events: none;
+  border: 1px solid transparent;
+  transition: border-color 0.6s ease, inset 0.6s var(--ease);
+}
+
+.ms-shop-card:hover .ms-shop-media::before { inset: 16px; border-color: rgba(201, 169, 110, 0.4); }
+
+.ms-shop-card.is-out .ms-shop-media img,
+.ms-shop-card.is-out .ms-shop-ph { opacity: 0.55; }
+
+.ms-shop-badges { position: absolute; top: 14px; left: 14px; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+
+.ms-shop-badges b {
+  padding: 6px 11px;
+  border-radius: 2px;
+  background: #fff;
+  color: #070707;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.6);
+}
+
+.ms-shop-badges b.is-new { background: var(--gold); color: #1a1408; }
+.ms-shop-badges b.is-sale { background: var(--accent); color: #fff; }
+.ms-shop-badges b.is-out { background: rgba(7, 7, 7, 0.85); border: 1px solid rgba(255, 255, 255, 0.3); color: #d4d4d8; }
+
+/* Add to cart: image ke bottom par, hover par slide-up */
+.ms-shop-add {
+  position: relative;
+  z-index: 3;
+  order: 2;
+  height: 52px;
+  margin-top: -52px;
+  border: none;
+  border-top: 1px solid var(--gold-soft);
+  background: rgba(7, 7, 7, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.5s var(--ease), background 0.3s ease;
+}
+
+.ms-shop-card:hover .ms-shop-add,
+.ms-shop-card:focus-within .ms-shop-add { opacity: 1; transform: none; pointer-events: auto; }
+
+.ms-shop-add:hover:not(:disabled), .ms-shop-add.is-added { background: var(--accent); }
+.ms-shop-add:disabled { cursor: not-allowed; color: #77777c; }
+
+@media (hover: none) {
+  .ms-shop-add { opacity: 1; transform: none; pointer-events: auto; }
+}
+
+.ms-shop-info { order: 3; padding-top: 16px; }
+
+.ms-shop-cat {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+.ms-shop-info h2 {
+  margin: 0 0 10px;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(21px, 1.8vw, 25px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.2px;
+  text-wrap: balance;
+}
+
+.ms-shop-info h2 a {
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat 0 100% / 0 1px;
+  transition: background-size 0.5s var(--ease);
+}
+
+.ms-shop-card:hover .ms-shop-info h2 a { background-size: 100% 1px; }
+
+.ms-shop-priceline { display: flex; align-items: baseline; gap: 12px; margin: 0; }
+
+.ms-shop-priceline strong {
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 19px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ms-shop-priceline s { color: #66666c; font-size: 13px; }
+
+.ms-shop-priceline em {
+  padding: 3px 8px;
+  border: 1px solid rgba(198, 40, 53, 0.55);
+  color: var(--accent-soft);
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Empty state */
+.ms-shop-empty { display: flex; flex-direction: column; align-items: center; padding: 60px 20px; border: 1px solid var(--line); text-align: center; }
+.ms-shop-empty .ms-shop-ph { position: static; width: 90px; height: 90px; margin-bottom: 20px; }
+
+.ms-shop-empty h2 {
+  margin: 0 0 10px;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.ms-shop-empty p { margin: 0 0 24px; color: #8f8f95; font-size: 14px; }
+.ms-shop-empty .ms-shop-clear { align-self: center; }
+
+/* ==========================================================
+   MOBILE FILTER DRAWER
+   ========================================================== */
+
+.ms-shop-drawer { position: fixed; inset: 0; z-index: 1000; visibility: hidden; pointer-events: none; transition: visibility 0s 0.5s; }
+.ms-shop-drawer.is-open { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+
+.ms-shop-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.ms-shop-drawer.is-open .ms-shop-backdrop { opacity: 1; }
+
+.ms-shop-sheet {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, 90vw);
+  background: #0c0c0d;
+  border-left: 1px solid var(--line);
+  transform: translateX(100%);
+  transition: transform 0.55s var(--ease);
+}
+
+.ms-shop-drawer.is-open .ms-shop-sheet { transform: translateX(0); }
+
+.ms-shop-sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 26px; border-bottom: 1px solid var(--line); }
+
+.ms-shop-sheet-head h2 {
+  margin: 0;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.ms-shop-sheet-head button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.ms-shop-sheet-head button:hover { background: var(--accent); border-color: var(--accent); }
+
+.ms-shop-sheet-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px 26px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.ms-shop-sheet-foot { padding: 16px 26px 22px; border-top: 1px solid var(--line); }
+
+.ms-shop-sheet-foot button {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.ms-shop-sheet-foot button:hover { background: #a81f2b; }
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 1100px) {
+  .ms-shop-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .ms-shop-hero { padding-top: 56px; }
+  .ms-shop-layout { grid-template-columns: 1fr; padding-top: 24px; }
+  .ms-shop-sidebar { display: none; }
+  .ms-shop-filter-btn { display: inline-flex; }
+}
+
+@media (max-width: 640px) {
+  .ms-shop-hero { padding: 44px 6% 20px; }
+  .ms-shop-hero p { padding-left: 16px; }
+  .ms-shop-toolbar { flex-wrap: wrap; gap: 10px; }
+  .ms-shop-search { flex-basis: 100%; }
+  .ms-shop-search, .ms-shop-sort select, .ms-shop-filter-btn { height: 52px; min-height: 52px; }
+  .ms-shop-filter-btn { flex: 1; justify-content: center; }
+  .ms-shop-sort { flex: 1; }
+  .ms-shop-sort span, .ms-shop-kbd, .ms-shop-suggest-foot span:last-child { display: none; }
+  .ms-shop-sort select { width: 100%; }
+  .ms-shop-sg { padding: 10px 14px; gap: 12px; }
+  .ms-shop-sg-img { width: 44px; height: 44px; }
+  .ms-shop-grid { gap: 28px 12px; }
+  .ms-shop-info h2 { font-size: 19px; }
+  .ms-shop-priceline { flex-wrap: wrap; gap: 2px 10px; }
+  .ms-shop-priceline strong { font-size: 17px; }
+  .ms-shop-add { height: 46px; margin-top: -46px; font-size: 9.5px; letter-spacing: 1.6px; }
+  .ms-shop-badges { top: 10px; left: 10px; }
+}
+
+/* ==========================================================
+   REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-shop-hero, .ms-shop-card, .ms-shop-media img, .ms-shop-media::before, .ms-shop-add,
+  .ms-shop-sheet, .ms-shop-backdrop, .ms-shop-cats button, .ms-shop-info h2 a { transition: none !important; }
+  .ms-shop-search:focus-within::before, .ms-shop-suggest, .ms-shop-sg { animation: none !important; }
+  .ms-shop-hero, .ms-shop-card { opacity: 1; transform: none; }
+}
+
+/* ==========================================================
+   WISHLIST HEART (product card)
+   ========================================================== */
+
+.ms-shop-heart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background: rgba(7, 7, 7, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.4s var(--ease);
+}
+
+.ms-shop-heart svg { fill: transparent; transition: fill 0.3s ease; }
+.ms-shop-heart:hover { border-color: var(--gold); color: var(--gold); transform: scale(1.08); }
+.ms-shop-heart.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ms-shop-heart.is-on svg { fill: currentColor; animation: ms-beat 0.55s var(--ease); }
+
+@keyframes ms-beat { 0% { transform: scale(0.6); } 55% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+@media (max-width: 640px) {
+  .ms-shop-heart { top: 8px; right: 8px; width: 36px; height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-shop-heart, .ms-shop-heart svg { transition: none !important; animation: none !important; }
+}

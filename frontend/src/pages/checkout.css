@@ -1,0 +1,505 @@
+/* ==========================================================
+   MS WATCHES: Checkout Page
+   Cart ke design par bana hai: same tokens (--line, --gold, --accent, --ease),
+   same summary card, same totals aur perks. Hero/crumbs shop.css se aate hain.
+   ========================================================== */
+
+.ms-co {
+  --co-line: var(--line, rgba(255, 255, 255, 0.1));
+  --co-gold: var(--gold, #c9a96e);
+  --co-gold-soft: var(--gold-soft, rgba(201, 169, 110, 0.45));
+  --co-accent: var(--accent, #c62835);
+  --co-accent-soft: var(--accent-soft, #e8606a);
+  --co-ease: var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --co-display: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  --co-field: rgba(255, 255, 255, 0.03);
+}
+
+.ms-co .ms-shop-inner { padding-top: 8px; }
+
+/* ---------- Layout ---------- */
+.ms-co-layout {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: start;
+  padding-top: 24px;
+  border-top: 1px solid var(--co-line);
+}
+
+.ms-co-main { display: grid; gap: 28px; }
+
+/* ---------- Cards (same look as the cart summary) ---------- */
+.ms-co-card,
+.ms-co-summary {
+  position: relative;
+  padding: clamp(24px, 3vw, 36px);
+  overflow: hidden;
+  border: 1px solid var(--co-line);
+  border-radius: 6px;
+  background:
+    radial-gradient(ellipse 80% 40% at 100% 0%, rgba(198, 40, 53, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.9);
+}
+
+.ms-co-card::before,
+.ms-co-summary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--co-gold) 30%, var(--co-gold) 70%, transparent);
+  opacity: 0.7;
+}
+
+.ms-co-card h2,
+.ms-co-summary h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 24px;
+  font-family: var(--co-display);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.ms-co-card h2 i {
+  color: var(--co-gold);
+  font-family: inherit;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+.ms-co-card h2 i::after {
+  content: '';
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  margin-left: 12px;
+  vertical-align: middle;
+  background: var(--co-gold);
+  opacity: 0.6;
+}
+
+/* ---------- Fields ---------- */
+.ms-co-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.ms-co-field {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 20px;
+  align-content: start;
+}
+.ms-co-grid .ms-co-field { margin-bottom: 0; }
+
+.ms-co-field label {
+  color: #99999f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ms-co-field input,
+.ms-co-field textarea {
+  width: 100%;
+  padding: 15px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  background: var(--co-field);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  resize: vertical;
+  transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ms-co-field input::placeholder,
+.ms-co-field textarea::placeholder { color: #56565c; }
+
+.ms-co-field input:hover,
+.ms-co-field textarea:hover { border-color: rgba(255, 255, 255, 0.28); }
+
+.ms-co-field input:focus,
+.ms-co-field textarea:focus {
+  outline: none;
+  border-color: var(--co-gold);
+  background: rgba(201, 169, 110, 0.05);
+  box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.14);
+}
+
+.ms-co-field.has-error input,
+.ms-co-field.has-error textarea { border-color: var(--co-accent); }
+.ms-co-field small { color: var(--co-accent-soft); font-size: 12.5px; }
+
+/* keep browser autofill dark */
+.ms-co-field input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  caret-color: #fff;
+  box-shadow: 0 0 0 1000px #17171a inset;
+}
+
+/* ---------- Payment ---------- */
+.ms-co-pay { display: grid; gap: 14px; }
+
+.ms-co-pay-opt {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  background: var(--co-field);
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.ms-co-pay-opt:hover { border-color: rgba(255, 255, 255, 0.28); }
+
+.ms-co-pay-opt.is-on {
+  border-color: var(--co-gold);
+  background: rgba(201, 169, 110, 0.06);
+}
+
+.ms-co-pay-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.ms-co-pay-opt input:focus-visible + .ms-co-radio { box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.25); }
+
+.ms-co-radio {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border: 1.5px solid #4a4a50;
+  border-radius: 50%;
+  transition: border-color 0.3s ease;
+}
+.ms-co-pay-opt.is-on .ms-co-radio { border-color: var(--co-gold); }
+.ms-co-pay-opt.is-on .ms-co-radio::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--co-gold);
+}
+
+.ms-co-pay-opt b { display: block; font-size: 15px; font-weight: 600; }
+.ms-co-pay-opt small { display: block; margin-top: 4px; color: #8f8f95; font-size: 13px; line-height: 1.55; }
+
+/* ---------- Summary ---------- */
+.ms-co-summary { position: sticky; top: 100px; }
+
+.ms-co-lines {
+  max-height: 392px;
+  margin: 0 -8px 8px 0;
+  padding: 0 12px 0 0;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 169, 110, 0.4) transparent;
+}
+.ms-co-lines::-webkit-scrollbar { width: 4px; }
+.ms-co-lines::-webkit-scrollbar-thumb { background: rgba(201, 169, 110, 0.4); border-radius: 4px; }
+
+.ms-co-lines li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--co-line);
+}
+.ms-co-lines li:first-child { padding-top: 4px; }
+.ms-co-lines li:last-child { border-bottom: 0; }
+
+.ms-co-thumb {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 74px;
+  aspect-ratio: 4 / 5;
+  border-radius: 4px;
+  background: radial-gradient(circle at 50% 40%, #1c1c1f, #111113 70%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.ms-co-thumb img,
+.ms-co-art { width: 82%; height: 82%; object-fit: contain; }
+
+.ms-co-thumb em {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--co-gold);
+  color: #111;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.ms-co-line-txt { flex: 1; min-width: 0; }
+.ms-co-line-txt b {
+  display: block;
+  font-family: var(--co-display);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.ms-co-line-txt small { display: block; margin-top: 3px; color: #8f8f95; font-size: 12.5px; }
+
+.ms-co-line-price {
+  font-family: var(--co-display);
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+/* summary heading: title left, piece count right */
+.ms-co-summary h2 { justify-content: space-between; align-items: baseline; }
+.ms-co-summary h2 span {
+  color: var(--co-gold);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* "6 × Rs. 19,999" under the category */
+.ms-co-line-txt .ms-co-line-unit {
+  margin-top: 8px;
+  color: #b5b5ba;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* thumbnail lifts a little when the row is hovered */
+.ms-co-thumb { transition: box-shadow 0.5s ease; }
+.ms-co-lines li:hover .ms-co-thumb { box-shadow: 0 0 0 1px var(--co-gold-soft); }
+
+/* soft fade at the bottom while the list can still scroll */
+@supports (animation-timeline: scroll()) {
+  .ms-co-lines {
+    mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent);
+    animation: ms-co-fade linear both;
+    animation-timeline: scroll(self);
+  }
+  @keyframes ms-co-fade {
+    to { mask-image: linear-gradient(180deg, #000, #000); }
+  }
+}
+
+.ms-co-note {
+  margin: 16px 0 0;
+  color: #77777d;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* sheen that sweeps across the Place order button on hover */
+.ms-co-submit { position: relative; overflow: hidden; }
+.ms-co-submit::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+.ms-co-submit:hover:not(:disabled)::after { left: 130%; transition: left 0.9s var(--co-ease); }
+
+.ms-co-totals { margin: 0; padding-top: 14px; border-top: 1px solid var(--co-line); }
+.ms-co-totals > div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; color: #b5b5ba; font-size: 14px; }
+.ms-co-totals dt { color: #99999f; }
+.ms-co-totals dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+/* grand total: same as cart */
+.ms-co-totals .is-total {
+  align-items: baseline;
+  margin-top: 12px;
+  padding: 20px 0 0;
+  border-top: 1px solid var(--co-line);
+}
+.ms-co-totals .is-total dt {
+  color: var(--co-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.ms-co-totals .is-total dd {
+  color: #fff;
+  font-family: var(--co-display);
+  font-size: 34px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ms-co-fail {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(198, 40, 53, 0.45);
+  border-radius: 4px;
+  background: rgba(198, 40, 53, 0.1);
+  color: var(--co-accent-soft);
+  font-size: 13.5px;
+}
+
+/* ---------- Buttons ----------
+   Agar cart ka buy button class BUY_CLASS mein paste kar dein to ye default
+   style uske upar override ho jata hai. */
+.ms-co-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 19px 28px;
+  border: 1px solid var(--co-accent);
+  border-radius: 2px;
+  background: var(--co-accent);
+  color: #fff;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.35s var(--co-ease);
+}
+.ms-co-btn:hover:not(:disabled) { background: transparent; border-color: var(--co-gold); color: var(--co-gold); }
+.ms-co-btn:active:not(:disabled) { transform: scale(0.99); }
+.ms-co-btn:focus-visible { outline: 2px solid var(--co-gold); outline-offset: 3px; }
+.ms-co-btn:disabled { opacity: 0.55; cursor: progress; }
+
+.ms-co-submit { width: 100%; margin-top: 24px; }
+
+/* "Back to cart": same as .ms-cart-continue */
+.ms-co-back {
+  display: block;
+  margin-top: 22px;
+  text-align: center;
+  color: #99999f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.ms-co-back:hover { color: var(--co-gold); }
+
+/* perks: gold ticks, same as cart */
+.ms-co-perks { margin: 24px 0 0; padding: 20px 0 0; border-top: 1px solid var(--co-line); list-style: none; }
+.ms-co-perks li { position: relative; padding: 6px 0 6px 22px; color: #8f8f95; font-size: 13px; }
+.ms-co-perks li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 11px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--co-gold);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg) scale(0.9);
+}
+
+/* ---------- Thank you / empty ---------- */
+.ms-co-done {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: clamp(40px, 7vw, 90px) clamp(16px, 4vw, 48px);
+  text-align: center;
+}
+.ms-co-done h1 {
+  margin: 0;
+  font-family: var(--co-display);
+  font-size: clamp(38px, 6vw, 62px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+.ms-co-done h1 em { color: var(--co-accent); font-style: italic; }
+.ms-co-done p { margin: 0 0 18px; color: #99999f; line-height: 1.7; }
+
+.ms-co-done-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 14px;
+  border: 1px solid var(--co-gold);
+  border-radius: 50%;
+  background: rgba(201, 169, 110, 0.08);
+  color: var(--co-gold);
+  box-shadow: 0 0 0 8px rgba(201, 169, 110, 0.05);
+}
+
+.ms-co-done-meta {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 22px 26px;
+  text-align: left;
+  border: 1px solid var(--co-line);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+}
+.ms-co-done-meta div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; font-size: 14px; }
+.ms-co-done-meta dt { color: #99999f; }
+.ms-co-done-meta dd { margin: 0; font-weight: 600; }
+
+.ms-co-done-items {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin: 14px 0 28px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  text-align: left;
+  color: #b5b5ba;
+}
+.ms-co-done-items li { display: flex; justify-content: space-between; gap: 12px; }
+.ms-co-done-items b { color: #fff; font-weight: 600; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .ms-co-layout { grid-template-columns: 1fr; }
+  .ms-co-summary { position: static; order: -1; }
+}
+
+@media (max-width: 640px) {
+  .ms-co-grid { grid-template-columns: 1fr; }
+  .ms-co-card h2,
+  .ms-co-summary h2 { font-size: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-co-btn, .ms-co-field input, .ms-co-field textarea, .ms-co-pay-opt { transition: none !important; }
+}

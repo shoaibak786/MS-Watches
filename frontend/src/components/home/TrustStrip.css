@@ -1,0 +1,317 @@
+/* ==========================================================
+   MS WATCHES: Trust Strip
+   Premium Luxury Layout
+   ========================================================== */
+
+.ms-trust {
+  --accent: var(--ms-accent, #c62835);
+  --accent-soft: #ff6875;
+  --gold: #c9a96e;
+  --line: rgba(255, 255, 255, 0.1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  overflow: hidden;
+  padding: clamp(70px, 8vw, 110px) 0;
+  background:
+    radial-gradient(
+      ellipse 50% 80% at 50% 0%,
+      rgba(198, 40, 53, 0.06),
+      transparent 70%
+    ),
+    #0b0b0c;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-family: var(--ms-font-body, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ms-trust-inner {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 6%;
+}
+
+/* ==========================================================
+   HEADING
+   ========================================================== */
+
+.ms-trust-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: clamp(44px, 5vw, 70px);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.ms-trust.is-visible .ms-trust-head {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ms-trust-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.ms-trust-eyebrow::after,
+.ms-trust-line {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.ms-trust-head h2 {
+  margin: 0;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -1px;
+}
+
+.ms-trust-head h2 em {
+  font-style: italic;
+  padding-right: 0.06em;
+  background: linear-gradient(100deg, #c62835 10%, #ff7783 50%, #c62835 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==========================================================
+   GRID
+   ========================================================== */
+
+.ms-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.ms-trust-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 38px 30px 42px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease),
+    background 0.5s ease;
+  transition-delay: calc(0.2s + var(--i) * 0.1s), calc(0.2s + var(--i) * 0.1s), 0s;
+}
+
+.ms-trust.is-visible .ms-trust-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ms-trust-item + .ms-trust-item {
+  border-left: 1px solid var(--line);
+}
+
+/* Top accent line */
+.ms-trust-item::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.7s var(--ease);
+}
+
+/* Hover glow */
+.ms-trust-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 20% 0%,
+    rgba(198, 40, 53, 0.1),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.ms-trust-item:hover::before {
+  width: 100%;
+}
+
+.ms-trust-item:hover::after {
+  opacity: 1;
+}
+
+/* Icon */
+.ms-trust-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  color: var(--gold);
+  border: 1px solid rgba(201, 169, 110, 0.35);
+  border-radius: 50%;
+  transition:
+    color 0.4s ease,
+    background 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.6s var(--ease);
+}
+
+.ms-trust-item:hover .ms-trust-icon {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+/* Copy */
+.ms-trust-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.ms-trust-copy h3 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ms-trust-copy p {
+  max-width: 250px;
+  margin: 0;
+  color: #8f8f95;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Number */
+.ms-trust-index {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.18);
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 22px;
+  transition: color 0.4s ease;
+}
+
+.ms-trust-item:hover .ms-trust-index {
+  color: var(--accent-soft);
+}
+
+/* ==========================================================
+   TABLET
+   ========================================================== */
+
+@media (max-width: 1000px) {
+  .ms-trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+    border-bottom: none;
+  }
+
+  .ms-trust-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ms-trust-item:nth-child(odd) {
+    border-left: none;
+  }
+
+  .ms-trust-item:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+}
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width: 600px) {
+  .ms-trust {
+    padding: 70px 0;
+  }
+
+  .ms-trust-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ms-trust-item,
+  .ms-trust-item + .ms-trust-item,
+  .ms-trust-item:nth-child(even) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 28px 4px;
+    border-left: none;
+  }
+
+  .ms-trust-icon {
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+  }
+
+  .ms-trust-copy p {
+    max-width: none;
+    font-size: 13.5px;
+  }
+
+  .ms-trust-index {
+    top: 24px;
+    right: 4px;
+    font-size: 18px;
+  }
+}
+
+/* ==========================================================
+   REDUCED MOTION
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-trust-head,
+  .ms-trust-item,
+  .ms-trust-item::before,
+  .ms-trust-icon {
+    transition: none !important;
+  }
+
+  .ms-trust-head,
+  .ms-trust-item {
+    opacity: 1;
+    transform: none;
+  }
+}

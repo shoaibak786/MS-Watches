@@ -1,0 +1,709 @@
+/* ==========================================================
+   MS WATCHES: Navbar (black / red / white), premium edition
+   Change --ms-accent to restyle everything.
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  --ms-font-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --ms-font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ms-accent: #c62835;
+  --ms-accent-bright: #ff4d5c;
+  --ms-line: rgba(255, 255, 255, 0.09);
+  --ms-header-h: 84px;
+  --ms-announce-h: 34px;
+  --ms-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --ms-header-h: 70px;
+    --ms-announce-h: 32px;
+  }
+}
+
+/* ---------- Announcement bar ---------- */
+
+.ms-announce {
+  height: var(--ms-announce-h);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--ms-accent);
+  color: #fff;
+  font-family: var(--ms-font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  white-space: pre;
+}
+
+.ms-announce span {
+  animation: ms-announce-in 0.6s var(--ms-ease) both;
+}
+
+@keyframes ms-announce-in {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Header shell ---------- */
+
+.ms-header {
+  /* the bar lives inside the header: the negative sticky offset hides it on
+     scroll so only the main row stays pinned (no layout jump) */
+  position: sticky;
+  top: calc(-1 * var(--ms-announce-h));
+  z-index: 1000;
+  width: 100%;
+  font-family: var(--ms-font-body);
+  background-color: #080808;
+  border-bottom: 1px solid var(--ms-line);
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ms-header-scrolled {
+  background-color: #050505;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.ms-header-inner {
+  max-width: 1500px;
+  height: var(--ms-header-h);
+  padding: 0 5%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.ms-scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--ms-accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* ---------- Brand ---------- */
+
+.ms-brand-logo {
+  display: flex;
+  width: fit-content;
+  flex-direction: column;
+  align-items: center;
+  justify-self: start;
+  line-height: 1;
+  color: #fff;
+  text-decoration: none;
+  transform-origin: left center;
+  transition: transform 0.35s ease;
+}
+
+.ms-header-scrolled .ms-brand-logo {
+  transform: scale(0.9);
+}
+
+.ms-brand-logo span {
+  margin-right: -6px;
+  color: #fff;
+  font-family: var(--ms-font-display);
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: 7px;
+}
+
+.ms-brand-logo small {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 6px;
+  margin-right: -5px;
+  color: var(--ms-accent-bright);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.ms-brand-logo small::before,
+.ms-brand-logo small::after {
+  content: '';
+  width: 10px;
+  height: 1px;
+  background: var(--ms-accent);
+  transition: width 0.4s var(--ms-ease);
+}
+
+.ms-brand-logo:hover small::before,
+.ms-brand-logo:hover small::after {
+  width: 18px;
+}
+
+/* ---------- Desktop navigation ---------- */
+
+.ms-main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 38px;
+}
+
+.ms-nav-link {
+  position: relative;
+  padding: 8px 0;
+  color: #a9a9ae;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.ms-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--ms-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ms-ease);
+}
+
+.ms-nav-link:hover,
+.ms-nav-link.active {
+  color: #fff;
+}
+
+.ms-nav-link:hover::after,
+.ms-nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- Actions ---------- */
+
+.ms-header-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 6px;
+}
+
+.ms-header-cta {
+  height: 40px;
+  margin-right: 14px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ms-accent);
+  background: var(--ms-accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.ms-header-cta:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #0a0a0a;
+}
+
+.ms-icon-button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #e6e6e8;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.25s ease, background 0.25s ease, transform 0.25s var(--ms-ease);
+}
+
+.ms-icon-button:hover,
+.ms-icon-button.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ms-icon-button:active {
+  transform: scale(0.92);
+}
+
+.ms-icon-button svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+}
+
+.ms-action-count {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: var(--ms-accent);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 0 0 2px #080808;
+  animation: ms-count-pop 0.5s var(--ms-ease) both;
+}
+
+@keyframes ms-count-pop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Search panel ---------- */
+
+.ms-search-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  padding: 0 5%;
+  background: #080808;
+  border-top: 1px solid var(--ms-line);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.35s var(--ms-ease), visibility 0.3s;
+}
+
+.ms-search-panel.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.ms-search-inner {
+  max-width: 760px;
+  margin: auto;
+  padding: 26px 0 28px;
+}
+
+.ms-search-form {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  color: #9a9a9e;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.ms-search-form:focus-within {
+  border-bottom-color: var(--ms-accent-bright);
+  color: #fff;
+}
+
+/* ---- FIX: kill the browser / global red focus box on the search input ----
+   Higher specificity + !important so no global `input:focus` rule
+   (index.css, Bootstrap, Tailwind forms...) can bring the box back.
+   Keyboard focus is still visible through the red underline above. */
+.ms-header .ms-search-form,
+.ms-header .ms-search-form:focus,
+.ms-header .ms-search-form:focus-within,
+.ms-header .ms-search-form input,
+.ms-header .ms-search-form input:hover,
+.ms-header .ms-search-form input:focus,
+.ms-header .ms-search-form input:focus-visible,
+.ms-header .ms-search-form input:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.ms-header .ms-search-form input,
+.ms-header .ms-search-form input:focus,
+.ms-header .ms-search-form input:focus-visible {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: 0.2px;
+  -webkit-appearance: none;
+  appearance: none;
+  caret-color: var(--ms-accent-bright);
+}
+
+.ms-search-form input::placeholder {
+  color: #6f6f74;
+}
+
+.ms-search-form input::-webkit-search-cancel-button,
+.ms-search-form input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ms-search-icon {
+  flex-shrink: 0;
+}
+
+.ms-search-form button {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.ms-search-form .ms-search-clear {
+  color: #8c8c91;
+}
+
+.ms-search-form .ms-search-clear:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ms-search-form .ms-search-submit {
+  background: var(--ms-accent);
+}
+
+.ms-search-form .ms-search-submit:hover {
+  background: var(--ms-accent-bright);
+}
+
+.ms-search-suggest {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ms-search-suggest span {
+  margin-right: 6px;
+  color: #6f6f74;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ms-search-suggest button {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--ms-line);
+  border-radius: 20px;
+  background: transparent;
+  color: #c4c4c8;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.ms-search-suggest button:hover {
+  color: #fff;
+  border-color: var(--ms-accent);
+  background: rgba(198, 40, 53, 0.12);
+}
+
+/* ---------- Mobile pieces hidden on desktop ---------- */
+
+.ms-mobile-menu-button {
+  display: none;
+}
+
+.ms-mobile-overlay,
+.ms-mobile-nav {
+  display: none;
+}
+
+/* ---------- Keyboard focus (links and buttons only) ---------- */
+
+.ms-header a:focus-visible,
+.ms-header button:focus-visible {
+  outline: 2px solid var(--ms-accent-bright);
+  outline-offset: 3px;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1050px) {
+  .ms-header-inner {
+    padding: 0 4%;
+  }
+
+  .ms-header-cta {
+    display: none;
+  }
+
+  .ms-main-nav {
+    gap: 24px;
+  }
+
+  .ms-nav-link {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 760px) {
+  .ms-header-inner {
+    padding: 0 18px;
+  }
+
+  .ms-mobile-menu-button {
+    display: grid;
+    justify-self: start;
+  }
+
+  .ms-brand-logo {
+    justify-self: center;
+    transform-origin: center;
+  }
+
+  .ms-brand-logo span {
+    font-size: 32px;
+    letter-spacing: 5px;
+    margin-right: -5px;
+  }
+
+  .ms-brand-logo small {
+    font-size: 8px;
+    letter-spacing: 4px;
+    margin-right: -4px;
+  }
+
+  .ms-brand-logo small::before,
+  .ms-brand-logo small::after {
+    width: 6px;
+  }
+
+  .ms-main-nav {
+    display: none;
+  }
+
+  .ms-header-actions {
+    gap: 2px;
+  }
+
+  .ms-icon-button {
+    width: 36px;
+    height: 38px;
+  }
+
+  .ms-icon-button svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .ms-search-panel {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .ms-search-inner {
+    padding: 18px 0 20px;
+  }
+
+  .ms-search-form {
+    height: 50px;
+  }
+
+  /* drawer */
+
+  .ms-mobile-overlay {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1001;
+    width: 100%;
+    height: 100dvh;
+    border: none;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    cursor: pointer;
+  }
+
+  .ms-mobile-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1002;
+    width: min(390px, 88vw);
+    height: calc(100dvh - var(--ms-header-h) - var(--ms-announce-h));
+    padding: 34px 27px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: #0a0a0a;
+    border-right: 1px solid var(--ms-line);
+    box-shadow: 20px 0 60px rgba(0, 0, 0, 0.6);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform 0.35s var(--ms-ease), visibility 0.35s;
+  }
+
+  /* announcement bar has scrolled away: use the full height */
+  .ms-header-scrolled .ms-mobile-nav {
+    height: calc(100dvh - var(--ms-header-h));
+  }
+
+  .ms-mobile-nav.ms-mobile-nav-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .ms-mobile-nav-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    color: #77777b;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+
+  .ms-mobile-nav-line {
+    flex: 1;
+    height: 1px;
+    background: var(--ms-line);
+  }
+
+  .ms-mobile-nav-link {
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-family: var(--ms-font-display);
+    font-size: 28px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.25s, padding 0.25s;
+  }
+
+  .ms-mobile-nav-link svg {
+    color: #66666a;
+    transition: transform 0.25s, color 0.25s;
+  }
+
+  .ms-mobile-nav-link:hover,
+  .ms-mobile-nav-link.active,
+  .ms-mobile-nav-link:hover svg,
+  .ms-mobile-nav-link.active svg {
+    color: var(--ms-accent-bright);
+  }
+
+  .ms-mobile-nav-link:hover,
+  .ms-mobile-nav-link.active {
+    padding-left: 5px;
+  }
+
+  .ms-mobile-nav-link:hover svg,
+  .ms-mobile-nav-link.active svg {
+    transform: translateX(4px);
+  }
+
+  .ms-mobile-nav-footer {
+    margin-top: auto;
+    padding-top: 25px;
+    color: #66666a;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+  }
+
+  .ms-mobile-nav-open .ms-mobile-nav-link {
+    animation: ms-drawer-in 0.5s var(--ms-ease) both;
+  }
+
+  .ms-mobile-nav-open .ms-mobile-nav-link:nth-of-type(1) { animation-delay: 0.06s; }
+  .ms-mobile-nav-open .ms-mobile-nav-link:nth-of-type(2) { animation-delay: 0.12s; }
+  .ms-mobile-nav-open .ms-mobile-nav-link:nth-of-type(3) { animation-delay: 0.18s; }
+  .ms-mobile-nav-open .ms-mobile-nav-link:nth-of-type(4) { animation-delay: 0.24s; }
+  .ms-mobile-nav-open .ms-mobile-nav-link:nth-of-type(5) { animation-delay: 0.3s; }
+}
+
+@keyframes ms-drawer-in {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Small mobile ---------- */
+
+@media (max-width: 380px) {
+  .ms-header-inner {
+    padding: 0 12px;
+  }
+
+  .ms-header-actions {
+    gap: 0;
+  }
+
+  .ms-brand-logo span {
+    font-size: 26px;
+  }
+
+  .ms-brand-logo small {
+    font-size: 7px;
+  }
+
+  .ms-announce {
+    letter-spacing: 1px;
+    font-size: 10px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-header *,
+  .ms-header *::before,
+  .ms-header *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .ms-announce span,
+  .ms-action-count,
+  .ms-mobile-nav-open .ms-mobile-nav-link {
+    animation: none !important;
+  }
+}

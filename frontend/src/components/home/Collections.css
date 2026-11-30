@@ -1,0 +1,386 @@
+/* ==========================================================
+   MS WATCHES: Shop by Collection (editorial layout)
+   ========================================================== */
+
+.ms-collections {
+  --accent: var(--ms-accent, #c62835);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  padding: clamp(80px, 10vw, 140px) 0;
+  background: #070707;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-family: var(--ms-font-body, system-ui, sans-serif);
+}
+
+.ms-collections-inner {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 6%;
+}
+
+/* ---------- Heading ---------- */
+
+.ms-collections-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+
+.ms-collections-head h2 {
+  margin: 0;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(44px, 5vw, 76px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -1.2px;
+}
+
+.ms-collections-head h2 em {
+  font-style: italic;
+  padding-right: 0.06em;
+  background: linear-gradient(100deg, #c62835 10%, #ff7783 50%, #c62835 90%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ms-shimmer-text 7s linear infinite;
+}
+
+@keyframes ms-shimmer-text {
+  to { background-position: -220% 0; }
+}
+
+.ms-collections-head p {
+  margin: 18px 0 0;
+  color: #9a9a9f;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.ms-collections-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: gap 0.35s var(--ease), color 0.3s, border-color 0.3s;
+}
+
+.ms-collections-all:hover {
+  gap: 18px;
+  color: #ff4d5c;
+  border-color: #ff4d5c;
+}
+
+/* ---------- Grid: one tall feature + two wide cards ---------- */
+
+.ms-collections-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-rows: repeat(2, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.ms-collection {
+  --mx: 50%;
+  --my: 40%;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: clamp(26px, 2.6vw, 42px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  text-decoration: none;
+  transition: border-color 0.5s, box-shadow 0.5s var(--ease);
+}
+
+.ms-collection.is-feature {
+  grid-row: span 2;
+  min-height: 640px;
+}
+
+.ms-collection.is-wide {
+  min-height: 300px;
+}
+
+/* each collection gets its own mood, all inside black / red / white */
+.ms-collection-men {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 36%, rgba(198, 40, 53, 0.36), transparent 72%),
+    linear-gradient(180deg, #1a1a1d, #0a0a0b);
+}
+
+.ms-collection-women {
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(255, 255, 255, 0.14), transparent 72%),
+    linear-gradient(135deg, #1c1c1f, #0b0b0c);
+}
+
+.ms-collection-gifts {
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(255, 90, 104, 0.24), transparent 72%),
+    linear-gradient(135deg, #2a0f13, #0b0708);
+}
+
+/* cursor light */
+.ms-collection::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.1),
+    transparent 70%
+  );
+  transition: opacity 0.4s;
+}
+
+.ms-collection:hover::before {
+  opacity: 1;
+}
+
+.ms-collection:hover,
+.ms-collection:focus-visible {
+  border-color: rgba(198, 40, 53, 0.65);
+  box-shadow: 0 40px 80px -30px rgba(198, 40, 53, 0.4);
+}
+
+/* readability gradient behind the text */
+.ms-collection::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.82) 0%, transparent 52%);
+}
+
+.ms-collection.is-wide::after {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, transparent 62%);
+}
+
+/* big outlined word behind the watch */
+.ms-collection-ghost {
+  position: absolute;
+  z-index: -1;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+  transition: transform 1s var(--ease), -webkit-text-stroke-color 0.4s;
+}
+
+.is-feature .ms-collection-ghost {
+  top: 5%;
+  left: 50%;
+  font-size: clamp(130px, 15vw, 250px);
+  transform: translateX(-50%);
+}
+
+.is-wide .ms-collection-ghost {
+  top: 50%;
+  right: 4%;
+  font-size: clamp(110px, 12vw, 190px);
+  transform: translateY(-50%);
+}
+
+.is-feature:hover .ms-collection-ghost {
+  transform: translateX(-50%) translateY(16px) scale(1.04);
+  -webkit-text-stroke-color: rgba(198, 40, 53, 0.55);
+}
+
+.is-wide:hover .ms-collection-ghost {
+  transform: translateY(-50%) translateX(-14px);
+  -webkit-text-stroke-color: rgba(198, 40, 53, 0.55);
+}
+
+/* the watch */
+.ms-collection-visual {
+  position: absolute;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.is-feature .ms-collection-visual {
+  inset: 0 0 36%;
+}
+
+.is-wide .ms-collection-visual {
+  top: 0;
+  bottom: 0;
+  right: 3%;
+  width: 42%;
+}
+
+.ms-collection-art {
+  height: 80%;
+  width: auto;
+  filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.65));
+  transition: transform 1s var(--ease);
+}
+
+.is-feature .ms-collection-art {
+  transform: rotate(-8deg);
+}
+
+.is-wide .ms-collection-art {
+  height: 112%;
+  transform: rotate(14deg);
+}
+
+.is-feature:hover .ms-collection-art {
+  transform: rotate(-3deg) scale(1.07) translateY(-8px);
+}
+
+.is-wide:hover .ms-collection-art {
+  transform: rotate(8deg) scale(1.06);
+}
+
+.ms-collection-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* text */
+.ms-collection-text {
+  position: relative;
+  max-width: 340px;
+}
+
+.ms-collection-count {
+  color: #ff4d5c;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+
+.ms-collection-text h3 {
+  margin: 10px 0 10px;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(36px, 3.4vw, 54px);
+  font-weight: 500;
+  letter-spacing: -0.6px;
+  line-height: 1;
+}
+
+.ms-collection-text p {
+  margin: 0;
+  color: #b4b4b8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ms-collection-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  transition: gap 0.35s var(--ease), border-color 0.3s, color 0.3s;
+}
+
+.ms-collection-cta svg {
+  transition: transform 0.35s var(--ease);
+}
+
+.ms-collection:hover .ms-collection-cta {
+  gap: 16px;
+  color: #ff4d5c;
+  border-color: #ff4d5c;
+}
+
+.ms-collection:hover .ms-collection-cta svg {
+  transform: translate(3px, -3px);
+}
+
+.ms-collection:focus-visible {
+  outline: 2px solid #ff4d5c;
+  outline-offset: 4px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+  .ms-collections-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 18px;
+  }
+
+  .ms-collection.is-feature {
+    grid-row: auto;
+    min-height: 520px;
+  }
+
+  .ms-collection.is-wide {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ms-collection.is-feature {
+    min-height: 480px;
+  }
+
+  .ms-collection.is-wide {
+    min-height: 340px;
+  }
+
+  .is-wide .ms-collection-visual {
+    width: 50%;
+    right: -2%;
+  }
+
+  .is-wide .ms-collection-art {
+    height: 100%;
+  }
+
+  .ms-collection-text {
+    max-width: 62%;
+  }
+
+  .is-feature .ms-collection-text {
+    max-width: 100%;
+  }
+
+  .ms-collection-text h3 {
+    font-size: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-collections-head h2 em {
+    animation: none;
+  }
+
+  .ms-collection-ghost,
+  .ms-collection-art,
+  .ms-collection-cta,
+  .ms-collection-cta svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,843 @@
+/* ==========================================================
+   MS WATCHES: Bestsellers
+   ========================================================== */
+
+.ms-products {
+  --accent: var(--ms-accent, #c62835);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  padding: clamp(80px, 10vw, 140px) 0;
+  background:
+    radial-gradient(ellipse 60% 35% at 50% 0%, rgba(198, 40, 53, 0.12), transparent 70%),
+    #0a0a0a;
+  color: #fff;
+  font-family: var(--ms-font-body, system-ui, sans-serif);
+}
+
+.ms-products-inner {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 6%;
+}
+
+/* ---------- Heading ---------- */
+
+.ms-products-head {
+  max-width: 620px;
+  margin-bottom: clamp(36px, 5vw, 60px);
+}
+
+.ms-products-head h2 {
+  margin: 0;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(44px, 5vw, 76px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -1.2px;
+}
+
+.ms-products-head h2 em {
+  font-style: italic;
+  padding-right: 0.06em;
+  background: linear-gradient(100deg, #c62835 10%, #ff7783 50%, #c62835 90%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ms-shimmer-text 7s linear infinite;
+}
+
+@keyframes ms-shimmer-text {
+  to { background-position: -220% 0; }
+}
+
+.ms-products-head p {
+  max-width: 480px;
+  margin: 18px 0 0;
+  color: #9a9a9f;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ---------- Toolbar ---------- */
+
+.ms-products-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+  padding: 18px 0;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ms-products-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.ms-products-tabs button {
+  position: relative;
+  height: 40px;
+  padding: 0 20px;
+  border: none;
+  background: transparent;
+  color: #8a8a90;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.ms-products-tabs button::after {
+  content: '';
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 4px;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ease);
+}
+
+.ms-products-tabs button:hover {
+  color: #fff;
+}
+
+.ms-products-tabs button.active {
+  color: #fff;
+}
+
+.ms-products-tabs button.active::after {
+  transform: scaleX(1);
+}
+
+.ms-products-tools {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.ms-products-count {
+  color: #77777c;
+  font-size: 13px;
+}
+
+.ms-products-sort {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #77777c;
+  font-size: 13px;
+}
+
+.ms-products-sort select {
+  height: 40px;
+  padding: 0 38px 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0;
+  background-color: #0e0e10;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='1.5'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.ms-products-sort select:hover,
+.ms-products-sort select:focus {
+  border-color: var(--accent);
+}
+
+/* ---------- Grid ---------- */
+
+.ms-products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(28px, 3vw, 44px) 24px;
+}
+
+.ms-products-grid:not(.is-seen) .ms-card {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.ms-products-grid.is-seen .ms-card {
+  animation: ms-card-rise 0.9s var(--ease) both;
+  animation-delay: calc(var(--i) * 80ms);
+}
+
+@keyframes ms-card-rise {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Card ---------- */
+
+.ms-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.ms-card-media {
+  --mx: 50%;
+  --my: 40%;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 50% at 50% 44%, rgba(198, 40, 53, 0.2), transparent 72%),
+    linear-gradient(180deg, #18181b, #0d0d0f);
+  transition: box-shadow 0.5s var(--ease);
+}
+
+/* soft light that follows the cursor */
+.ms-card-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.11),
+    transparent 70%
+  );
+  transition: opacity 0.4s;
+}
+
+/* thin frame that lights up on hover */
+.ms-card-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: border-color 0.5s;
+}
+
+.ms-card:hover .ms-card-media,
+.ms-card:focus-within .ms-card-media {
+  box-shadow: 0 30px 60px -20px rgba(198, 40, 53, 0.35);
+}
+
+.ms-card:hover .ms-card-media::before {
+  opacity: 1;
+}
+
+.ms-card:hover .ms-card-media::after,
+.ms-card:focus-within .ms-card-media::after {
+  border-color: rgba(198, 40, 53, 0.6);
+}
+
+.ms-card-link {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.ms-card-art {
+  height: 84%;
+  width: auto;
+  filter: drop-shadow(0 26px 28px rgba(0, 0, 0, 0.6));
+  transition: transform 0.8s var(--ease);
+}
+
+.ms-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+
+.ms-card:hover .ms-card-art {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.ms-card:hover .ms-card-media img {
+  transform: scale(1.05);
+}
+
+.ms-card-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 5px 11px;
+  background: rgba(8, 8, 8, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.ms-card-tag-sale {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.ms-card-heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(8, 8, 8, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.25s, background 0.25s, transform 0.25s var(--ease);
+}
+
+.ms-card-heart:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ms-card-heart:active {
+  transform: scale(0.88);
+}
+
+.ms-card-heart.active {
+  color: #ff4d5c;
+}
+
+/* action bar: quick view + add to bag */
+
+.ms-card-actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease);
+}
+
+.ms-card:hover .ms-card-actions,
+.ms-card:focus-within .ms-card-actions {
+  transform: translateY(0);
+}
+
+.ms-card-quick {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(12, 12, 14, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.ms-card-quick:hover {
+  background: #fff;
+  color: #0a0a0a;
+}
+
+.ms-card-add {
+  flex: 1;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.ms-card-add:hover {
+  background: #e0303f;
+}
+
+.ms-card-add.done {
+  background: #1f8a4c;
+}
+
+.ms-card-info {
+  padding-top: 20px;
+}
+
+.ms-card-info small {
+  display: block;
+  color: #85858b;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+}
+
+.ms-card-info h3 {
+  margin: 7px 0 10px;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  line-height: 1.05;
+}
+
+.ms-card-info h3 a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.ms-card-info h3 a:hover {
+  color: #ff4d5c;
+}
+
+.ms-card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.ms-card-price strong {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.ms-card-price s {
+  color: #6f6f75;
+  font-size: 13px;
+}
+
+/* ---------- Footer link ---------- */
+
+.ms-products-foot {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(48px, 6vw, 80px);
+}
+
+.ms-products-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 56px;
+  padding: 0 38px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: border-color 0.3s, background 0.3s, gap 0.35s var(--ease);
+}
+
+.ms-products-all:hover {
+  gap: 22px;
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+/* ==========================================================
+   Quick view dialog
+   ========================================================== */
+
+.ms-qv-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: ms-qv-fade 0.35s ease both;
+}
+
+@keyframes ms-qv-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ms-qv {
+  position: relative;
+  width: min(980px, 100%);
+  max-height: 92dvh;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0c0c0e;
+  box-shadow: 0 50px 120px rgba(0, 0, 0, 0.7);
+  animation: ms-qv-in 0.55s var(--ease) both;
+}
+
+@keyframes ms-qv-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.ms-qv-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s var(--ease);
+}
+
+.ms-qv-close:hover {
+  background: var(--accent);
+  transform: rotate(90deg);
+}
+
+.ms-qv-media {
+  --mx: 50%;
+  --my: 40%;
+  position: relative;
+  min-height: 520px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 65% 50% at 50% 46%, rgba(198, 40, 53, 0.28), transparent 72%),
+    linear-gradient(180deg, #19191c, #0b0b0d);
+}
+
+.ms-qv-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    320px circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.1),
+    transparent 70%
+  );
+}
+
+.ms-qv-art {
+  height: 84%;
+  width: auto;
+  max-height: 520px;
+  filter: drop-shadow(0 30px 36px rgba(0, 0, 0, 0.65));
+  transform: rotate(-4deg);
+}
+
+.ms-qv-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ms-qv-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+  padding: clamp(32px, 4vw, 52px);
+}
+
+.ms-qv-body small {
+  color: #ff4d5c;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+
+.ms-qv-body h3 {
+  margin: 10px 0 14px;
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(38px, 4vw, 54px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.8px;
+}
+
+.ms-qv-price strong {
+  font-family: var(--ms-font-display, 'Cormorant Garamond', Georgia, serif);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.ms-qv-price s {
+  font-size: 15px;
+}
+
+.ms-qv-desc {
+  margin: 22px 0 0;
+  color: #a4a4a8;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.ms-qv-perks {
+  display: grid;
+  gap: 12px;
+  margin: 26px 0 0;
+  padding: 22px 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ms-qv-perks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #cfcfd3;
+  font-size: 14px;
+}
+
+.ms-qv-perks svg {
+  color: var(--accent);
+  stroke-width: 1.5;
+}
+
+.ms-qv-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.ms-qv-add {
+  flex: 1;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.ms-qv-add:hover {
+  background: #e0303f;
+  box-shadow: 0 14px 34px rgba(198, 40, 53, 0.4);
+}
+
+.ms-qv-add.done {
+  background: #1f8a4c;
+}
+
+.ms-qv-wish {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.ms-qv-wish:hover {
+  border-color: var(--accent);
+}
+
+.ms-qv-wish.active {
+  color: #ff4d5c;
+  border-color: #ff4d5c;
+}
+
+.ms-qv-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  color: #cfcfd3;
+  font-size: 13px;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 4px;
+  transition: color 0.3s, gap 0.3s var(--ease), border-color 0.3s;
+}
+
+.ms-qv-link:hover {
+  gap: 16px;
+  color: #ff4d5c;
+  border-color: #ff4d5c;
+}
+
+/* ---------- Focus ---------- */
+
+.ms-products a:focus-visible,
+.ms-products button:focus-visible,
+.ms-products select:focus-visible {
+  outline: 2px solid #ff4d5c;
+  outline-offset: 3px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .ms-products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .ms-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 14px;
+  }
+
+  .ms-products-toolbar {
+    padding: 14px 0;
+  }
+
+  .ms-products-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .ms-products-tabs button {
+    flex: 1;
+    padding: 0 6px;
+  }
+
+  .ms-products-tabs button::after {
+    left: 25%;
+    right: 25%;
+  }
+
+  .ms-products-tools {
+    width: 100%;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .ms-card-info h3 {
+    font-size: 23px;
+  }
+
+  .ms-card-tag {
+    top: 10px;
+    left: 10px;
+    padding: 4px 8px;
+    font-size: 9px;
+  }
+
+  .ms-card-heart {
+    top: 6px;
+    right: 6px;
+    width: 34px;
+    height: 34px;
+  }
+
+  /* quick view becomes a bottom sheet */
+  .ms-qv-backdrop {
+    align-items: end;
+    padding: 0;
+  }
+
+  .ms-qv {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    max-height: 94dvh;
+    overflow-y: auto;
+  }
+
+  .ms-qv-media {
+    min-height: 0;
+    height: 300px;
+  }
+
+  .ms-qv-art {
+    height: 90%;
+  }
+
+  .ms-qv-body {
+    overflow: visible;
+    padding: 26px 22px 30px;
+  }
+}
+
+/* touch screens have no hover: keep the actions visible and compact */
+@media (hover: none) {
+  .ms-card-actions {
+    transform: translateY(0);
+  }
+
+  .ms-card-quick,
+  .ms-card-add {
+    height: 44px;
+  }
+
+  .ms-card-quick {
+    width: 44px;
+  }
+
+  .ms-card-add {
+    font-size: 11px;
+    letter-spacing: 0.8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-products-grid .ms-card {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .ms-products-head h2 em,
+  .ms-qv-backdrop,
+  .ms-qv {
+    animation: none !important;
+  }
+
+  .ms-card-art,
+  .ms-card-media img,
+  .ms-card-actions {
+    transition: none;
+  }
+}

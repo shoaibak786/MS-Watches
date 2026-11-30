@@ -1,0 +1,83 @@
+// Watch data (theme: black / red / white).
+// Add/remove entries freely: the hero adapts to the array length.
+//
+// To use your own 3D model, put a .glb file in public/models/ and set
+//   model: '/models/your-watch.glb'
+// If `model` is null, a built-in detailed watch is rendered using the options below.
+
+export const WATCHES = [
+  {
+    id: 'noir',
+    name: 'Noir Rouge',
+    collection: 'BLACK CHRONOGRAPH',
+    price: 'Rs. 24,999',
+    ghost: 'NOIR',
+    metal: '#26262a',
+    dial: ['#1c1c1f', '#050506'],
+    accent: '#f2f2f2',
+    hand: '#f2f2f2',
+    strap: '#121214',
+    stitch: '#d12a38',
+    bracelet: false,
+    bezel: 'fluted',
+    pattern: 'clous', // clous | sunburst | concentric
+    subdials: 'chrono', // chrono | small | date | none
+    skipIdx: [3, 6, 9],
+    handStyle: 'baton', // baton | sword | dauphine
+    lume: false,
+    pushers: true,
+    dialText: 'CHRONOGRAPH',
+    dialText2: '',
+    model: null,
+  },
+  {
+    id: 'blanc',
+    name: 'Blanc Classique',
+    collection: 'WHITE DIAL STEEL',
+    price: 'Rs. 19,999',
+    ghost: 'BLANC',
+    metal: '#d6d9de',
+    dial: ['#fbfaf7', '#d8d5ce'],
+    accent: '#16161a',
+    hand: '#16161a',
+    strap: '#17171a',
+    stitch: '#ffffff',
+    bracelet: false,
+    bezel: 'smooth',
+    pattern: 'concentric',
+    subdials: 'small',
+    skipIdx: [6],
+    handStyle: 'dauphine',
+    lume: false,
+    pushers: false,
+    slimIndices: true,
+    dialText: 'AUTOMATIC',
+    dialText2: '',
+    model: null,
+  },
+  {
+    id: 'rouge',
+    name: 'Crimson Diver',
+    collection: 'STEEL DIVER 300M',
+    price: 'Rs. 29,999',
+    ghost: 'CRIMSON',
+    metal: '#cfd3d9',
+    dial: ['#232326', '#070708'],
+    accent: '#ffffff',
+    hand: '#ffffff',
+    strap: '#c9cdd3',
+    stitch: '#ffffff',
+    bracelet: true,
+    bezel: 'diver',
+    bezelInsert: '#a8141f',
+    pattern: 'sunburst',
+    subdials: 'date',
+    skipIdx: [3],
+    handStyle: 'sword',
+    lume: true,
+    pushers: false,
+    dialText: 'AUTOMATIC',
+    dialText2: 'DIVER 300M / 1000FT',
+    model: null,
+  },
+]
